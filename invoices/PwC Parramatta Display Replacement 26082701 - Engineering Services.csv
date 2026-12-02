@@ -1,0 +1,4 @@
+*ContactName,*InvoiceNumber,Reference,*InvoiceDate,*DueDate,*Description,*Quantity,*UnitAmount,*AccountCode,*TaxType,TrackingName1,TrackingOption1,TrackingName2,TrackingOption2
+PwC Services,INV-XXXXX,PO2601704199 - Engineering Services,2/12/2026,1/01/2027,"Engineering Services
+
+Inclusive of installation services, bulky item freight and handling, and E-Waste recycling and waste management.",1,2309.0,42300,OUTPUT,Cost Centres,INTEGRATION,Job Numbers,26082701 - PwC Parramatta Display Replacement [INT]
