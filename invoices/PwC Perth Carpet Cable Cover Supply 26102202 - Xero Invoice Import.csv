@@ -1,0 +1,9 @@
+*ContactName,*InvoiceNumber,Reference,*InvoiceDate,*DueDate,*Description,*Quantity,*UnitAmount,*AccountCode,*TaxType,TrackingName1,TrackingOption1,TrackingName2,TrackingOption2
+PwC Services,INV-XXXXX,26102202_PwC_Quotation_v1.0,3/12/2026,2/01/2027,"Project #: 26102202
+
+Carpet Cable Cover 1.5m
+
+Inclusive of equipment.",5,18.0,42600,OUTPUT,Cost Centres,INTEGRATION,Job Numbers,26102202 - PwC Perth Carpet Cable Cover Supply [INT]
+PwC Services,INV-XXXXX,26102202_PwC_Quotation_v1.0,3/12/2026,2/01/2027,"Professional Services
+
+Inclusive of services, and next-day delivery.",1,17.0,42300,OUTPUT,Cost Centres,INTEGRATION,Job Numbers,26102202 - PwC Perth Carpet Cable Cover Supply [INT]
