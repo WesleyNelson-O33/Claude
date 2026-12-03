@@ -1,0 +1,7 @@
+*ContactName,*InvoiceNumber,Reference,*InvoiceDate,*DueDate,*Description,*Quantity,*UnitAmount,*AccountCode,*TaxType,TrackingName1,TrackingOption1,TrackingName2,TrackingOption2
+CONTACT NAME,INV-XXXXX,PO / REFERENCE,3/12/2026,2/01/2027,"Carpet Cable Cover 1.5m
+
+Inclusive of equipment.",5,18.0,42600,OUTPUT,Cost Centres,INTEGRATION,Job Numbers,JOB NUMBER
+CONTACT NAME,INV-XXXXX,PO / REFERENCE,3/12/2026,2/01/2027,"Professional Services
+
+Inclusive of services, and next-day delivery.",1,17.0,42300,OUTPUT,Cost Centres,INTEGRATION,Job Numbers,JOB NUMBER
