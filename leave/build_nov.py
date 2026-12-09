@@ -296,6 +296,12 @@ out["AL"] = {"oct_total": oct_al, "nov_total": nov_al, "movement": mov_al,
 
 # ----------------------------------------------------------------- 4  Long Service Leave tab
 ls = SH["lsl"]
+# Danica confirmed Isaac Butterworth is full time and past the 5 year rule on the
+# Work Anniversaries tab, so he comes on to the accrual this month. Patrick Lee stays
+# at nil: that tab records him as "Not continuous service".
+SWITCH_ON = {"Isaac BUTTERWORTH"}
+SUMIFS_LSL = ('SUMIFS(Export!$J$2:$J$300,Export!$F$2:$F$300,'
+              '"Long Service Leave",Export!$M$2:$M$300,JS2)')
 ju_f = {n: ls.formula("JU%d" % n) for n in range(2, 18)}
 ju_v = {n: (ls.value("JU%d" % n) or 0) for n in range(2, 18)}
 for n in range(2, 18): ls.hardcode("JU%d" % n)
@@ -312,9 +318,11 @@ for n in range(2, 18):
     name = ls.value("JS%d" % n); dept = ls.value("JT%d" % n); ldept[n] = dept
     if name is not None: ls.set("JX%d" % n, "s", name, style_from="JS%d" % n)
     if dept is not None: ls.set("JY%d" % n, "s", dept, style_from="JT%d" % n)
-    if ju_f[n]:
+    if ju_f[n] or (name or "").strip() in SWITCH_ON:
+        src = ju_f[n] or SUMIFS_LSL
         v = round(by["Long Service Leave"].get((name or "").strip().lower(), 0.0), 2)
-        ls.set("JZ%d" % n, "f", ju_f[n].replace("JS%d" % n, "JX%d" % n), style_from="JU%d" % n, cached=v)
+        ls.set("JZ%d" % n, "f", src.replace("JS%d" % n, "JX%d" % n).replace("JS2", "JX%d" % n),
+               style_from="JU%d" % n, cached=v)
     else:                                   # held at nil by hand last month; keep it that way
         v = ju_v[n]; ls.set("JZ%d" % n, "n", v, style_from="JU%d" % n)
     lnov[n] = v; ldiff[n] = round(v - ju_v[n], 2)
