@@ -1,6 +1,6 @@
 """Termination accrual for E Waiya at 30 November 2026.
 
-She finished on 20/11/2026 and her final pay went out on 2/12/2026, so the money was
+She finished on 20/11/2026 and her final pay went out on 1/12/2026, so the money was
 owed at month end but had not been paid. The November annual leave journal releases her
 4,467.30 provision, which is right, but it leaves nothing in its place. This journal puts
 the liability back on the balance sheet for November and is reversed in December when the
@@ -44,14 +44,14 @@ def put(ref, value, font=None, fmt=None, fill=None, wrap=False):
     return c
 
 put("A1", "E Waiya termination accrual as at 30 November 2026", TITLE)
-put("A2", "She finished on 20 November 2026. Her final pay went out on 2 December 2026. "
+put("A2", "She finished on 20 November 2026. Her final pay went out on 1 December 2026. "
           "So the money was owed at 30 November but had not been paid.", GREY, wrap=True)
 ws.merge_cells("A2:F2"); ws.row_dimensions[2].height = 30
 
 put("A4", "The facts", B)
 facts = [("Employee", "Emelda Waiya"), ("Employee number", "8971845"),
          ("Cost centre", CCN), ("Job number", JOB),
-         ("Termination date", "20/11/2026"), ("Final pay date", "2/12/2026"),
+         ("Termination date", "20/11/2026"), ("Final pay date", "1/12/2026"),
          ("Journal date", "30/11/2026"), ("Reverse on", "1/12/2026")]
 for i, (k, v) in enumerate(facts, start=5):
     put("A%d" % i, k); put("B%d" % i, v)
@@ -60,12 +60,12 @@ r = 5 + len(facts) + 1                                    # 14
 put("A%d" % r, "Inputs: type these from her final payslip", B)
 put("C%d" % r, "Where it comes from", B)
 ir = r + 1                                                # 15 annual leave
-rows = [("Unused annual leave gross", 4467.30,
-         "Pre-filled with her 31 October 2026 Employment Hero balance, 127.4328 hours. "
-         "Replace with the figure on the final payslip."),
-        ("Unpaid ordinary wages 1 to 20 November 2026", 0,
-         "Nil if her hours to 20 November were already paid in a November pay run."),
-        ("Payment in lieu of notice", 0, "Nil if no notice was paid out."),
+rows = [("Unused annual leave gross", 4704.59,
+         "Final payslip, pay period 14/11/2026 to 27/11/2026, paid 1/12/2026. "
+         "Unused leave payment (normal termination), 134.20176 hours at 35.06."),
+        ("Unpaid ordinary wages 1 to 20 November 2026", 841.35,
+         "Same payslip. Permanent ordinary hours, 24.00 hours at 35.06."),
+        ("Payment in lieu of notice", 0, "None on the payslip."),
         ("Superannuation rate", 0.12, "12 per cent for the 2026-27 year.")]
 for i, (k, v, note) in enumerate(rows):
     put("A%d" % (ir + i), k)
@@ -117,7 +117,9 @@ notes = ["Reverse this journal on 1 December 2026. Her actual final pay posts in
          "No super on the annual leave payout, per the ATO. Super does apply to any payment "
          "in lieu of notice and to unpaid ordinary wages.",
          "The annual leave provision release of 4,467.30 in the November annual leave journal "
-         "stays as it is. Her entitlement did not disappear, it became a payable."]
+         "stays as it is. Her entitlement did not disappear, it became a payable. The payout "
+         "was 4,704.59, which is 237.29 more than the provision. That difference is the leave "
+         "she earned in November, and this journal carries it."]
 for i, x in enumerate(notes):
     c = put("A%d" % (n + 1 + i), x, GREY, wrap=True)
     ws.merge_cells("A%d:G%d" % (n + 1 + i, n + 1 + i))
@@ -153,7 +155,7 @@ name = "2026-11 Em Waiya Termination Accrual.xlsx"
 wb.save(os.path.join(OUT, name))
 
 # ---- the CSV, from the same figures
-al_gross, wages, piln, rate = 4467.30, 0.0, 0.0, 0.12
+al_gross, wages, piln, rate = 4704.59, 841.35, 0.0, 0.12
 super_ = round((wages + piln) * rate, 2)
 csv_lines = [("65102", al_gross), ("65131", round(wages + piln, 2)), ("65120", super_)]
 total = round(sum(a for _, a in csv_lines), 2)
