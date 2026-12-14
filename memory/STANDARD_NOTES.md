@@ -50,3 +50,35 @@ salaries carry a buffer above the award that covers it. When EH generates those 
 change them back to Permanent Ordinary Hours at the ordinary rate. Still flag it to Danica each time it
 appears, and ask before changing it if the circumstances look different (e.g. a part-timer, or a casual,
 who are not covered by this). Casuals keep the award rate (225%, cl 63.3(d)).
+
+## How to give EH line corrections (every time)
+Danica wants corrections line by line, one person at a time, in this exact shape. Count lines from the
+top of the person's earnings screen. For each line that changes, give the line number, what the line is
+now (date, times, hours), then only the fields that change, each on its own bullet. Lines that do not
+change get one line: "no change". New lines are listed as "New line (add under line N)" with every
+field: category, location, hours, rate, note. Finish with the day or fortnight total after the edits and
+"All other lines stay as they are."
+
+```
+<Name>, <date> only. Count from the top of the earnings screen.
+
+**Line 5** (<date> - 08:45 to 13:30, 4.75 h): no change.
+
+**Line 6** (<date> - 14:00 to 17:15, 3.25 h):
+- Hours: change 3.25 to **2.75**
+- Note: `DD/MM/YYYY - 14:00 to 16:45. <short reason>, approved <initials>.`
+
+**Line 7** (<category>, <date> - 17:15 to 17:45, 0.5 h):
+- Hours: change 0.5 to **1**
+- Note: `DD/MM/YYYY - 16:45 to 17:45. <short reason>, award cl <n>. Approved <initials>.`
+- Rate stays <rate>
+
+**New line** (add under line 7):
+- Category: <category>
+- Location: <location exactly as EH shows it>
+- Hours: **0.5**
+- Rate: **<rate>**
+- Note: `DD/MM/YYYY - 13:30 to 14:00. <short reason>, award cl <n>. Approved <initials>.`
+
+Day total after: 4.75 + 0.5 + 2.75 + 1 = 9 h. All other lines stay as they are.
+```
