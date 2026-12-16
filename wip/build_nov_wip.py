@@ -300,7 +300,20 @@ for ref in ("BZ2", "BZ3", "BZ4", "CB2", "CB3", "CB4", "CD2", "CD3", "CD4", "CE4"
             c.remove(vtag)
 
 parts[SHEET] = etree.tostring(root, xml_declaration=True, encoding="UTF-8", standalone=True)
+#  Dropping calcChain.xml means also dropping the relationship and the content
+#  type that point at it. A reference to a part that is not in the package makes
+#  Excel offer to repair the file.
 parts.pop("xl/calcChain.xml", None)
+
+rels_part = "xl/_rels/workbook.xml.rels"
+rels_xml = parts[rels_part].decode("utf8")
+rels_xml = re.sub(r"<Relationship\b[^>]*calcChain\.xml[^>]*/>", "", rels_xml)
+parts[rels_part] = rels_xml.encode("utf8")
+
+ct_part = "[Content_Types].xml"
+ct_xml = parts[ct_part].decode("utf8")
+ct_xml = re.sub(r'<Override\s+PartName="/xl/calcChain\.xml"[^>]*/>', "", ct_xml)
+parts[ct_part] = ct_xml.encode("utf8")
 
 #  force Excel and LibreOffice to recalculate the whole book on open, so the
 #  October totals pick up the CSIRO correction instead of showing a cached figure
