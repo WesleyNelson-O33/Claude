@@ -73,19 +73,27 @@ REVERSE_BALANCE = [          # journals that clear the standing balance in full
     466, 467, 468,                            # UBank Dignity, auto-reversed by #71766
     490, 491, 494, 495, 496, 497,             # travel and deposit reclass, reversed by #72076
 ]
+#  NOTE[row] = (comment, posted). Posted is "Y" only where the journal has been
+#  found on the Xero 11300 transactions export for 1 July to 30 November. Where
+#  the journal is still to import it is "N" and the comment says so, so that the
+#  sheet never reads as though something has happened when it has not.
 NOTE = {}
 for r in (425, 426, 427, 428, 429, 430, 431, 432):
-    NOTE[r] = "Released to revenue in November, the event ran 4.11.26. WIP Journal November 2026"
+    NOTE[r] = ("To release in November 2026, the event ran 4.11.26. On WIP Journal "
+               "November 2026, not yet imported", "N")
 for r in (488, 489):
-    NOTE[r] = "Pre-production accrual reversed in November. WIP Journal November 2026"
-for r in (466, 467, 468):
-    NOTE[r] = "Auto-reversed 30 November 2026, Xero journal #71766"
-for r in (490, 491, 494, 495, 496, 497):
-    NOTE[r] = "Auto-reversed 1 November 2026, Xero journal #72076"
+    NOTE[r] = ("Pre-production accrual to reverse in November. On WIP Journal "
+               "November 2026, not yet imported", "N")
 for r in (471, 472):
-    NOTE[r] = "Released one twelfth, November release"
+    NOTE[r] = ("One twelfth to release in November. On Aware Super Appspace November "
+               "Release, not yet imported", "N")
 for r in (509, 510):
-    NOTE[r] = "Released one twelfth, November release"
+    NOTE[r] = ("One twelfth to release in November. On NSW Property 6PSQ Year 5 "
+               "November Release, not yet imported", "N")
+for r in (466, 467, 468):
+    NOTE[r] = ("Auto-reversed 30 November 2026, Xero journal #71766", "Y")
+for r in (490, 491, 494, 495, 496, 497):
+    NOTE[r] = ("Auto-reversed 1 November 2026, Xero journal #72076", "Y")
 
 #  New rows: pre-production labour accrued in November for December events.
 #  Hours from the November utilisation report, 130.00 production and 95.00 video.
@@ -96,8 +104,9 @@ PREPROD = [
     (514, "2611902",   "VAST ",   "PRD ", "VAST - SOBI Events 2.12.26 [PRD] pre-prod labour revenue, 2.00 hours at 130.00",           260.00, "42100"),
     (515, "26071404",  "Elkiem ", "PRD ", "Elkiem - Studio Support - 9.12.26 [PRD] pre-prod labour revenue, 0.25 hours at 130.00",      32.50, "42100"),
 ]
-PREPROD_NOTE = ("Pre-production labour performed in November for a December event. "
-                "Auto-reverses 1 December 2026. Pre-PROD & ONS Travel Reclass for December 2026")
+PREPROD_NOTE = ("Pre-production labour performed in November for a December event. On "
+                "Pre-production Accrual, not yet imported. Set the auto-reversing date "
+                "to 1 December 2026 when posting")
 
 #  October correction: CSIRO HP Poly phone accrual, Xero journal #72109 of 31 October.
 CSIRO = {505: -1056.87, 506: -312.96}
@@ -219,8 +228,9 @@ for r in range(6, DATA_LAST + 1):
     if r <= 510:
         setcell(r, "CD", "f", "+CB%d+CC%d" % (r, r), sb)
     if r in NOTE:
-        setcell(r, "CF", "s", NOTE[r], style_of(r, "CF"))
-        setcell(r, "CE", "s", "N", style_of(r, "CE"))
+        note, posted = NOTE[r]
+        setcell(r, "CF", "s", note, style_of(r, "CF"))
+        setcell(r, "CE", "s", posted, style_of(r, "CE"))
 
 # ------------------------------------------- 4.  the new pre-production rows
 tmpl = 510
