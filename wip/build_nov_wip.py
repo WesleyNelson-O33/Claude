@@ -104,9 +104,11 @@ PREPROD = [
     (514, "2611902",   "VAST ",   "PRD ", "VAST - SOBI Events 2.12.26 [PRD] pre-prod labour revenue, 2.00 hours at 130.00",           260.00, "42100"),
     (515, "26071404",  "Elkiem ", "PRD ", "Elkiem - Studio Support - 9.12.26 [PRD] pre-prod labour revenue, 0.25 hours at 130.00",      32.50, "42100"),
 ]
-PREPROD_NOTE = ("Pre-production labour performed in November for a December event. On "
-                "Pre-production Accrual, not yet imported. Set the auto-reversing date "
-                "to 1 December 2026 when posting")
+#  Danica confirmed on 16 December that the Pre-production Accrual journal has been
+#  imported, so these five rows are Posted Y. The journal number still has to go in.
+PREPROD_NOTE = ("Pre-production labour performed in November for a December event. "
+                "Posted on the Pre-production Accrual journal, auto-reverses "
+                "1 December 2026")
 
 #  October correction: CSIRO HP Poly phone accrual, Xero journal #72109 of 31 October.
 CSIRO = {505: -1056.87, 506: -312.96}
@@ -240,7 +242,7 @@ for r, job, client, dept, desc, amt, gl in PREPROD:
         setcell(r, col, kind, val, style_of(tmpl, col))
     setcell(r, "CC", "f", "E%d" % r, style_of(tmpl, "CA"))
     setcell(r, "CD", "f", "+CB%d+CC%d" % (r, r), style_of(tmpl, "CB"))
-    setcell(r, "CE", "s", "N", style_of(tmpl, "CE"))
+    setcell(r, "CE", "s", "Y", style_of(tmpl, "CE"))
     setcell(r, "CF", "s", PREPROD_NOTE, style_of(tmpl, "CF"))
     setcell(r, "CG", "s", gl, style_of(tmpl, "CG"))
 
