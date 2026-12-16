@@ -101,7 +101,8 @@ PREPROD_NOTE = ("Pre-production labour performed in November for a December even
 
 #  October correction: CSIRO HP Poly phone accrual, Xero journal #72109 of 31 October.
 CSIRO = {505: -1056.87, 506: -312.96}
-CSIRO_NOTE = "Accrued against INV-10648 of 25.9.26. Posted separately in October, Xero journal #72109"
+CSIRO_NOTE = ("Accrued against INV-10648 of 25.9.26. Xero journal #72109 is dated 31 October "
+              "and has to be re-dated to 30 September to match")
 
 
 # ------------------------------------------------------------------- load sheet
@@ -164,7 +165,8 @@ def setcell(r, col, kind, value, style=None):
 #  Follow row 507 exactly.
 for r, amt in CSIRO.items():
     setcell(r, "E", "n", amt, style_of(r, "E"))
-    setcell(r, "CA", "f", "E%d" % r, style_of(507, "CA"))
+    setcell(r, "BY", "f", "E%d" % r, style_of(507, "BY") or style_of(507, "CA"))
+    setcell(r, "BZ", "f", "+BX%d+BY%d" % (r, r), style_of(507, "BZ") or style_of(507, "CB"))
     setcell(r, "CB", "f", "+BZ%d+CA%d" % (r, r), style_of(507, "CB"))
     setcell(r, "CC", "s", "Y", style_of(r, "CC"))
     setcell(r, "CD", "s", CSIRO_NOTE, style_of(507, "CD"))
@@ -243,15 +245,53 @@ if dim is not None:
 af = root.find(N + "autoFilter")
 if af is not None:
     af.set("ref", "A5:FE5")
-for colel in root.findall(N + "cols/" + N + "col"):
-    for a in ("min", "max"):
-        v = int(colel.get(a))
-        if v >= INS_AT:
-            colel.set(a, str(v + NCOLS))
+MAXCOL = 16384
+colsel = root.find(N + "cols")
+if colsel is not None:
+    left = None
+    for colel in list(colsel):
+        lo, hi = int(colel.get("min")), int(colel.get("max"))
+        if hi < INS_AT:
+            left = colel
+            continue
+        if lo < INS_AT <= hi:                      # range straddles the insert point
+            tail = etree.fromstring(etree.tostring(colel))
+            colel.set("max", str(INS_AT - 1))
+            tail.set("min", str(INS_AT + NCOLS)); tail.set("max", str(min(hi + NCOLS, MAXCOL)))
+            colel.addnext(tail)
+            left = colel
+            continue
+        colel.set("min", str(min(lo + NCOLS, MAXCOL)))
+        colel.set("max", str(min(hi + NCOLS, MAXCOL)))
+    # the two new columns take the widths of the month pair they follow
+    for n, src in ((INS_AT, INS_AT - 2), (INS_AT + 1, INS_AT - 1)):
+        tpl = None
+        for colel in colsel:
+            if int(colel.get("min")) <= src <= int(colel.get("max")):
+                tpl = colel; break
+        nc = etree.fromstring(etree.tostring(tpl)) if tpl is not None else etree.Element(N + "col")
+        nc.set("min", str(n)); nc.set("max", str(n))
+        colsel.append(nc)
+    colsel[:] = sorted(colsel, key=lambda c: int(c.get("min")))
+
+#  the Posted dropdown and its colour rule moved across with the column
+def shift_sqref(sq):
+    out = []
+    for part in sq.split():
+        out.append(":".join(shift_ref(x) if re.fullmatch(r"\$?[A-Z]{1,3}\$?\d+", x)
+                            else x for x in part.split(":")))
+    return " ".join(out)
+
+for el in root.iter():
+    sq = el.get("sqref")
+    if sq:
+        el.set("sqref", shift_sqref(sq))
+    if el.tag == N + "formula" and el.text:
+        el.text = shift_formula(el.text)
 
 #  drop the cached result on the totals whose inputs moved, so Excel recomputes
 #  them on open instead of showing last month's figure
-for ref in ("CB2", "CB3", "CB4", "CD2", "CD3", "CD4", "CE4"):
+for ref in ("BZ2", "BZ3", "BZ4", "CB2", "CB3", "CB4", "CD2", "CD3", "CD4", "CE4"):
     rn = int(re.search(r"\d+", ref).group())
     cl = re.match(r"[A-Z]+", ref).group()
     c = getc(rn, cl)
@@ -265,6 +305,7 @@ parts.pop("xl/calcChain.xml", None)
 #  force Excel and LibreOffice to recalculate the whole book on open, so the
 #  October totals pick up the CSIRO correction instead of showing a cached figure
 wbx = parts["xl/workbook.xml"].decode("utf8")
+wbx = wbx.replace("'Schedule Updated'!$A$5:$FC$5", "'Schedule Updated'!$A$5:$FE$5")
 wbx = re.sub(r"<calcPr[^>]*/>", "", wbx)
 wbx = wbx.replace("</workbook>", '<calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>')
 parts["xl/workbook.xml"] = wbx.encode("utf8")
