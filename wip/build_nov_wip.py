@@ -1,8 +1,8 @@
 """Roll the WIP schedule from October 2026 to November 2026.
 
 Inserts the November column pair into 'Schedule Updated', fills it, and
-corrects October for the CSIRO accrual that Xero holds (journal #72109)
-but the schedule never picked up.
+puts the CSIRO accrual in October, the month Xero journal #72109 is dated,
+so the schedule agrees with the 11300 account without re-dating anything.
 
   /usr/bin/python3 build_nov_wip.py <202610_WIP.xlsx> <out.xlsx>
 """
@@ -110,10 +110,14 @@ PREPROD_NOTE = ("Pre-production labour performed in November for a December even
                 "Posted on the Pre-production Accrual journal, auto-reverses "
                 "1 December 2026")
 
-#  October correction: CSIRO HP Poly phone accrual, Xero journal #72109 of 31 October.
+#  CSIRO HP Poly phone accrual, Xero journal #72109, dated 31 October.
+#  Danica decided on 16 December to leave the journal where Xero has it and put the
+#  schedule in October to match, rather than re-date a journal into a closed month.
+#  The amount therefore goes in CA, the October column, the same way row 507 carries
+#  the Datacom half of the same Dicker Data accrual.
 CSIRO = {505: -1056.87, 506: -312.96}
-CSIRO_NOTE = ("Accrued against INV-10648 of 25.9.26. Xero journal #72109 is dated 31 October "
-              "and has to be re-dated to 30 September to match")
+CSIRO_NOTE = ("Accrued against INV-10648 of 25.9.26 on Xero journal #72109, which is dated "
+              "31 October, so the accrual sits in October here to match the 11300 account")
 
 
 # ------------------------------------------------------------------- load sheet
@@ -176,7 +180,7 @@ def setcell(r, col, kind, value, style=None):
 #  Follow row 507 exactly.
 for r, amt in CSIRO.items():
     setcell(r, "E", "n", amt, style_of(r, "E"))
-    setcell(r, "BY", "f", "E%d" % r, style_of(507, "BY") or style_of(507, "CA"))
+    setcell(r, "CA", "f", "E%d" % r, style_of(507, "CA") or style_of(507, "BY"))
     setcell(r, "BZ", "f", "+BX%d+BY%d" % (r, r), style_of(507, "BZ") or style_of(507, "CB"))
     setcell(r, "CB", "f", "+BZ%d+CA%d" % (r, r), style_of(507, "CB"))
     setcell(r, "CC", "s", "Y", style_of(r, "CC"))
