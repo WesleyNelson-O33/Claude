@@ -22,6 +22,11 @@ NEW = [
      "InvINV003590410 - 08/11 - AVIXA - Silver membership 8/11/26 to 7/11/27", 237.50),
     ("51500", "9105 - ONSITE (including PROD backup)", "Onsite",
      "InvLHLA - 19/11 - Labour Hire Licensing Authority - Tier 2 annual licence 19/11/26 to 18/11/27", 287.83),
+    #  Two months. The 8,100.00 pack on INV-19666 runs from 1/10/26 and was never on
+    #  the schedule, so October was never released. Its October 900.00 is caught up
+    #  here, the same way LinkedIn was caught up in the October journal.
+    ("51400", "9100 - PRODUCTION [PRD]",            "Production",
+     "InvINV-19666 - 08/10 - LIVEU INC - US & INTERNATIONAL - LU-DATA-50 data pack, October and November", 1800.00),
 ]
 
 #  Danica wants the journal description read as a sentence, not as a formula result:
