@@ -319,9 +319,24 @@ parts[ct_part] = ct_xml.encode("utf8")
 #  October totals pick up the CSIRO correction instead of showing a cached figure
 wbx = parts["xl/workbook.xml"].decode("utf8")
 wbx = wbx.replace("'Schedule Updated'!$A$5:$FC$5", "'Schedule Updated'!$A$5:$FE$5")
-wbx = re.sub(r"<calcPr[^>]*/>", "", wbx)
-wbx = wbx.replace("</workbook>", '<calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>')
-parts["xl/workbook.xml"] = wbx.encode("utf8")
+wbroot = etree.fromstring(wbx.encode("utf8"))
+
+#  The children of <workbook> are a fixed sequence, and calcPr belongs after
+#  definedNames and before extLst. Set the flag on the calcPr that is already
+#  there rather than removing it and appending a new one at the end: an element
+#  out of sequence order makes Excel refuse the file outright.
+calc = wbroot.find(N + "calcPr")
+if calc is None:
+    calc = etree.Element(N + "calcPr")
+    calc.set("calcId", "191029")
+    ext = wbroot.find(N + "extLst")
+    if ext is not None:
+        ext.addprevious(calc)
+    else:
+        wbroot.append(calc)
+calc.set("fullCalcOnLoad", "1")
+parts["xl/workbook.xml"] = etree.tostring(
+    wbroot, xml_declaration=True, encoding="UTF-8", standalone=True)
 
 zo = zipfile.ZipFile(OUT, "w", zipfile.ZIP_DEFLATED)
 for n, b in parts.items():
