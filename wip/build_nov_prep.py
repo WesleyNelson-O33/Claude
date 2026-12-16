@@ -205,7 +205,15 @@ for d in NEW:
 sd[:] = sorted(sd, key=lambda r: int(r.get("r")))
 root.find(N + "dimension").set("ref", "A1:CD%d" % NEW[-1]["row"])
 
-# 4. drop cached values from the header block so the totals recompute
+# 4. the hard-coded 5 cent plug comes out of the remainder total. Danica asked for
+#    it gone. It was hiding a real 5 cent excess that comes from the monthly charge
+#    being rounded, so the variance will read 0.05 rather than nil once it is out.
+bz6 = cell(rows[6], "BZ")
+f6 = bz6.find(N + "f")
+if f6 is not None and f6.text and "-0.05" in f6.text:
+    f6.text = f6.text.replace("-0.05", "")
+
+# 5. drop cached values from the header block so the totals recompute
 for ref in ("BZ1", "BZ6", "BX6", "BY6", "CA6") + tuple("%s6" % cname(i) for i in range(cidx("N"), cidx("BW") + 1)):
     rn = int(re.search(r"\d+", ref).group()); col = re.match(r"[A-Z]+", ref).group()
     if rn in rows:
