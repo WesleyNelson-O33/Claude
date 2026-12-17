@@ -77,19 +77,26 @@ REVERSE_BALANCE = [          # journals that clear the standing balance in full
 #  found on the Xero 11300 transactions export for 1 July to 30 November. Where
 #  the journal is still to import it is "N" and the comment says so, so that the
 #  sheet never reads as though something has happened when it has not.
+#
+#  All four November journals were found on the 11300 export pulled on 16 December,
+#  and each one ties to the rows below to the cent, so these are Posted Y:
+#      #72978  WIP Journal November 2026        13,720.60   rows 425-432, 488, 489
+#      #72977  Pre-production accrual            3,683.75   rows 511-515
+#      #72975  NSW Property 6PSQ Year 5            181.79   rows 509, 510
+#      #72974  Aware Super Appspace                176.64   rows 471, 472
 NOTE = {}
 for r in (425, 426, 427, 428, 429, 430, 431, 432):
-    NOTE[r] = ("To release in November 2026, the event ran 4.11.26. On WIP Journal "
-               "November 2026, not yet imported", "N")
+    NOTE[r] = ("Released in November 2026, the event ran 4.11.26. Posted on WIP Journal "
+               "November 2026, Xero journal #72978", "Y")
 for r in (488, 489):
-    NOTE[r] = ("Pre-production accrual to reverse in November. On WIP Journal "
-               "November 2026, not yet imported", "N")
+    NOTE[r] = ("Pre-production accrual reversed in November. Posted on WIP Journal "
+               "November 2026, Xero journal #72978", "Y")
 for r in (471, 472):
-    NOTE[r] = ("One twelfth to release in November. On Aware Super Appspace November "
-               "Release, not yet imported", "N")
+    NOTE[r] = ("One twelfth released in November. Posted on Aware Super Appspace "
+               "November Release, Xero journal #72974", "Y")
 for r in (509, 510):
-    NOTE[r] = ("One twelfth to release in November. On NSW Property 6PSQ Year 5 "
-               "November Release, not yet imported", "N")
+    NOTE[r] = ("One twelfth released in November. Posted on NSW Property 6PSQ Year 5 "
+               "November Release, Xero journal #72975", "Y")
 for r in (466, 467, 468):
     NOTE[r] = ("Auto-reversed 30 November 2026, Xero journal #71766", "Y")
 for r in (490, 491, 494, 495, 496, 497):
@@ -105,10 +112,11 @@ PREPROD = [
     (515, "26071404",  "Elkiem ", "PRD ", "Elkiem - Studio Support - 9.12.26 [PRD] pre-prod labour revenue, 0.25 hours at 130.00",      32.50, "42100"),
 ]
 #  Danica confirmed on 16 December that the Pre-production Accrual journal has been
-#  imported, so these five rows are Posted Y. The journal number still has to go in.
+#  imported. It is on the 11300 export as journal #72977 at 3,683.75, which ties to
+#  these five rows to the cent, so they are Posted Y.
 PREPROD_NOTE = ("Pre-production labour performed in November for a December event. "
-                "Posted on the Pre-production Accrual journal, auto-reverses "
-                "1 December 2026")
+                "Posted on the Pre-production Accrual journal, Xero journal #72977, "
+                "auto-reverses 1 December 2026")
 
 #  CSIRO HP Poly phone accrual, Xero journal #72109, dated 31 October.
 #  Danica decided on 16 December to leave the journal where Xero has it and put the
